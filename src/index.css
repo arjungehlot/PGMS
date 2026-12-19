@@ -1,0 +1,38 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  html, body, #root { height: 100%; }
+  body { @apply bg-bg text-ink-800 font-sans antialiased text-[13px]; }
+  ::-webkit-scrollbar { width: 8px; height: 8px; }
+  ::-webkit-scrollbar-thumb { background: #cbd5e1; border-radius: 8px; }
+  ::-webkit-scrollbar-thumb:hover { background: #94a3b8; }
+}
+@layer components {
+  .card { @apply bg-white border border-slate-200/80 rounded-xl shadow-soft; }
+  .btn { @apply inline-flex items-center justify-center gap-1.5 h-8 px-3 rounded-lg text-[12.5px] font-medium transition-all disabled:opacity-50 disabled:cursor-not-allowed whitespace-nowrap select-none; }
+  .btn-primary { @apply btn bg-primary-600 text-white hover:bg-primary-700 shadow-sm; }
+  .btn-outline { @apply btn bg-white border border-slate-200 text-ink-700 hover:bg-slate-50 hover:border-slate-300; }
+  .btn-ghost { @apply btn text-ink-600 hover:bg-slate-100; }
+  .btn-danger { @apply btn bg-rose-600 text-white hover:bg-rose-700; }
+  .btn-sm { @apply h-7 px-2 text-xs; }
+  .icon-btn { @apply inline-flex items-center justify-center w-7 h-7 rounded-md text-ink-500 hover:bg-slate-100 hover:text-ink-800 transition-colors; }
+  .input { @apply w-full h-8 px-2.5 rounded-lg border border-slate-200 bg-slate-50/60 hover:bg-white text-[12.5px] text-ink-800 placeholder:text-ink-400 transition-colors focus:bg-white focus:outline-none focus:ring-2 focus:ring-primary-500/25 focus:border-primary-500 disabled:bg-slate-50 disabled:text-ink-500; }
+  .textarea { @apply input h-auto py-2 resize-y min-h-[64px]; }
+  .label { @apply block text-[11px] font-semibold text-ink-500 mb-1; }
+  .th { @apply px-3 py-1.5 text-left text-[11px] font-semibold uppercase tracking-wide text-ink-500 whitespace-nowrap select-none; }
+  .td { @apply px-3 py-1.5 text-[12.5px] text-ink-700 whitespace-nowrap; }
+  .section-title { @apply text-[11px] font-semibold uppercase tracking-wider text-ink-400; }
+}
+
+/* Print: only show the print overlay */
+.print-doc { font-family: Inter, sans-serif; }
+@media print {
+  body { background: #fff !important; }
+  #root { display: none !important; }
+  .print-overlay { position: static !important; background: #fff !important; padding: 0 !important; overflow: visible !important; display: block !important; }
+  .print-overlay .no-print { display: none !important; }
+  .print-overlay .print-sheet { box-shadow: none !important; border: 0 !important; margin: 0 !important; max-width: 100% !important; }
+  @page { margin: 12mm; }
+}

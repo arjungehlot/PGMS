@@ -1,0 +1,1 @@
+[{"id":"RT1","name":"Single Sharing","capacity":1,"baseRent":11000,"status":"Active"},{"id":"RT2","name":"Double Sharing","capacity":2,"baseRent":8000,"status":"Active"},{"id":"RT3","name":"Triple Sharing","capacity":3,"baseRent":6500,"status":"Active"},{"id":"RT4","name":"Four Sharing","capacity":4,"baseRent":5500,"status":"Active"}]
