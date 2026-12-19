@@ -64,7 +64,7 @@ export default function DataTable({ data, columns, onRowClick, renderExpanded, s
                       </button>)}
                   </th>);
               })}
-              {actions && <th className="th text-right bg-slate-50 border-b border-slate-200 sticky right-0">Actions</th>}
+              {actions && <th className="th text-right bg-slate-50 border-b border-slate-200 whitespace-nowrap">Actions</th>}
             </tr>
           </thead>
           <tbody>
@@ -76,7 +76,7 @@ export default function DataTable({ data, columns, onRowClick, renderExpanded, s
                     {renderExpanded && <td className="td w-8 border-b border-slate-100" onClick={(e) => e.stopPropagation()}><button className="icon-btn !w-6 !h-6" onClick={() => setExpanded(open ? null : id)} aria-label="Expand"><ChevronRight className={cx('w-3.5 h-3.5 transition-transform', open && 'rotate-90')} /></button></td>}
                     {selectable && <td className="td w-8 border-b border-slate-100" onClick={(e) => e.stopPropagation()}><input type="checkbox" checked={selected?.has(id) || false} onChange={() => toggle(id)} className="w-3.5 h-3.5 accent-teal-600" /></td>}
                     {row.getVisibleCells().map((cell) => { const m = cell.column.columnDef.meta; return <td key={cell.id} className={cx('td border-b border-slate-100', dense ? 'py-1' : '', RIGHT.includes(m.type) && 'text-right tabular-nums', m.align === 'center' && 'text-center', m.strong && 'font-medium text-ink-900')}>{flexRender(cell.column.columnDef.cell, cell.getContext())}</td>; })}
-                    {actions && <td className="td border-b border-slate-100 text-right sticky right-0 bg-white/95 group-hover:bg-primary-50/80" onClick={(e) => e.stopPropagation()}>{actions(rec)}</td>}
+                    {actions && <td className="td border-b border-slate-100 text-right whitespace-nowrap" onClick={(e) => e.stopPropagation()}>{actions(rec)}</td>}
                   </tr>
                   <AnimatePresence initial={false}>
                     {open && renderExpanded && (

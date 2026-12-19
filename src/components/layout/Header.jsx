@@ -15,7 +15,7 @@ import { cx, initials, fmtDate } from '../../utils/format';
 
 function Pop({ open, onClose, children, align = 'right', width = 'w-72' }) {
   const ref = useRef(null);
-  useEffect(() => { if (!open) return; const h = (e) => { if (ref.current && !ref.current.contains(e.target)) onClose(); }; setTimeout(() => document.addEventListener('mousedown', h), 0); return () => document.removeEventListener('mousedown', h); }, [open, onClose]);
+  useEffect(() => { if (!open) return; const h = (e) => { if (ref.current && !ref.current.contains(e.target)) onClose(); }; setTimeout(() => document.addEventListener('pointerdown', h), 0); return () => document.removeEventListener('pointerdown', h); }, [open, onClose]);
   if (!open) return null;
   return <div ref={ref} className={cx('absolute top-full mt-2 z-50 card p-1.5', width, align === 'right' ? 'right-0' : 'left-0')}>{children}</div>;
 }
@@ -89,7 +89,7 @@ export default function Header() {
   const { collapsed, setCollapsed, setMobileNav } = useApp();
   return (
     <header className="sticky top-0 z-40 h-12 bg-white/90 backdrop-blur border-b border-slate-200 flex items-center gap-2 px-3">
-      <button className="icon-btn !w-8 !h-8 lg:hidden" onClick={() => setMobileNav(true)}><Menu className="w-[18px] h-[18px]" /></button>
+      <button className="icon-btn !w-8 !h-8 lg:hidden" aria-label="Open menu" onClick={() => setMobileNav(true)}><Menu className="w-[18px] h-[18px]" /></button>
       <button className="icon-btn !w-8 !h-8 hidden lg:inline-flex" onClick={() => setCollapsed(!collapsed)} aria-label="Toggle sidebar">{collapsed ? <PanelLeftOpen className="w-[18px] h-[18px]" /> : <PanelLeftClose className="w-[18px] h-[18px]" />}</button>
       <div className="hidden md:block min-w-0 flex-1"><Breadcrumbs /></div>
       <div className="flex-1 md:hidden" />

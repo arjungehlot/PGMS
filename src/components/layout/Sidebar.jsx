@@ -34,7 +34,7 @@ function Items({ collapsed, onNavigate }) {
         const active = loc.pathname.startsWith(n.to);
         return (
           <div key={n.id}>
-            <NavLink to={n.to} onClick={onNavigate} className={cx('group relative flex items-center gap-2.5 h-9 rounded-lg px-2.5 text-[12.5px] font-medium transition-colors', active ? 'bg-primary-50 text-primary-700' : 'text-ink-600 hover:bg-slate-50 hover:text-ink-900', collapsed && 'justify-center px-0')}>
+            <NavLink to={n.to} onClick={n.children ? undefined : onNavigate} className={cx('group relative flex items-center gap-2.5 h-9 rounded-lg px-2.5 text-[12.5px] font-medium transition-colors', active ? 'bg-primary-50 text-primary-700' : 'text-ink-600 hover:bg-slate-50 hover:text-ink-900', collapsed && 'justify-center px-0')}>
               {active && <motion.span layoutId="nav-active" className="absolute left-0 top-1.5 bottom-1.5 w-[3px] rounded-r-full bg-primary-600" />}
               <n.icon className="w-[18px] h-[18px] shrink-0" strokeWidth={active ? 2.3 : 2} />
               {!collapsed && <span className="truncate flex-1">{n.label}</span>}
@@ -45,7 +45,7 @@ function Items({ collapsed, onNavigate }) {
               {!collapsed && active && n.children && (
                 <motion.div initial={{ height: 0, opacity: 0 }} animate={{ height: 'auto', opacity: 1 }} exit={{ height: 0, opacity: 0 }} className="overflow-hidden">
                   <div className="ml-[18px] pl-3 border-l border-slate-200 my-1 space-y-0.5">
-                    {n.children.map(([k, l]) => <NavLink key={k} to={`${n.to}?tab=${k}`} onClick={onNavigate} className={cx('block rounded-md px-2 py-1 text-[12px]', tab === k ? 'text-primary-700 font-semibold bg-primary-50/60' : 'text-ink-500 hover:text-ink-800 hover:bg-slate-50')}>{l}</NavLink>)}
+                    {n.children.map(([k, l]) => <NavLink key={k} to={`${n.to}?tab=${k}`} onClick={onNavigate} className={cx('block rounded-md px-2 py-1.5 text-[12.5px]', tab === k ? 'text-primary-700 font-semibold bg-primary-50/60' : 'text-ink-500 hover:text-ink-800 hover:bg-slate-50')}>{l}</NavLink>)}
                   </div>
                 </motion.div>)}
             </AnimatePresence>

@@ -36,3 +36,13 @@
   .print-overlay .print-sheet { box-shadow: none !important; border: 0 !important; margin: 0 !important; max-width: 100% !important; }
   @page { margin: 12mm; }
 }
+
+/* Touch usability: bigger hit areas, no tap delay */
+button, a, select, input, [role="button"], [role="tab"] { touch-action: manipulation; -webkit-tap-highlight-color: transparent; }
+@media (pointer: coarse) {
+  .icon-btn { width: 2.25rem; height: 2.25rem; }
+  .icon-btn.\!w-8 { width: 2.25rem !important; height: 2.25rem !important; }
+  .btn { height: 2.25rem; }
+  .btn-sm { height: 2.125rem; padding-left: .625rem; padding-right: .625rem; }
+  .input { min-height: 2.25rem; }
+}

@@ -14,8 +14,8 @@ export default function SearchSelect({ value, onChange, options = [], placeholde
     if (!open) return;
     const close = (e) => { if (pop.current?.contains(e.target) || btn.current?.contains(e.target)) return; setOpen(false); };
     const sc = (e) => { if (pop.current?.contains(e.target)) return; setOpen(false); };
-    document.addEventListener('mousedown', close); window.addEventListener('scroll', sc, true); window.addEventListener('resize', sc);
-    return () => { document.removeEventListener('mousedown', close); window.removeEventListener('scroll', sc, true); window.removeEventListener('resize', sc); };
+    document.addEventListener('pointerdown', close); window.addEventListener('scroll', sc, true); window.addEventListener('resize', sc);
+    return () => { document.removeEventListener('pointerdown', close); window.removeEventListener('scroll', sc, true); window.removeEventListener('resize', sc); };
   }, [open]);
   return (
     <>

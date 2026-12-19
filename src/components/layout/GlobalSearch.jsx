@@ -22,7 +22,7 @@ export default function GlobalSearch() {
   useEffect(() => {
     const h = (e) => { if ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === 'k') { e.preventDefault(); inp.current?.focus(); setOpen(true); } };
     const c = (e) => { if (ref.current && !ref.current.contains(e.target)) setOpen(false); };
-    window.addEventListener('keydown', h); document.addEventListener('mousedown', c); return () => { window.removeEventListener('keydown', h); document.removeEventListener('mousedown', c); };
+    window.addEventListener('keydown', h); document.addEventListener('pointerdown', c); return () => { window.removeEventListener('keydown', h); document.removeEventListener('pointerdown', c); };
   }, []);
   const results = useMemo(() => {
     const ql = q.trim().toLowerCase(); if (ql.length < 2) return [];
